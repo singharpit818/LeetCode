@@ -1,12 +1,12 @@
 class Solution {
     public String truncateSentence(String s, int k) {
-        String[] arr = s.split(" ");
-        String str = "";
-        for(int i = 0 ; i<k; i++){
-            str+=arr[i];
-            if(i<(k-1))str+=" ";
-            // str+=" ";
+        int c=0;
+        for(int i = 0 ; i<s.length() ; i++){
+            if(s.charAt(i)==' '){
+                c++;
+            }
+            if(c==k) return s.substring(0,i);
         }
-        return str;
+        return s;
     }
 }
